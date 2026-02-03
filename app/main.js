@@ -13,10 +13,14 @@ function splitCommandAndArgs(line) {
 
     return [command, lineSplits];
 }
+const builtInCommands = [
+    "echo",
+    "exit",
+    "type"
+]
 
 function repl() {
     rl.question("$ ", (line) => {
-
         const [command, args] = splitCommandAndArgs(line);
         if (command === "exit") {
             rl.close();
@@ -26,6 +30,12 @@ function repl() {
                 process.stdout.write(arg + " ");
             }
             console.log();
+        } else if (command === "type") {
+            if (builtInCommands.includes(args[0])) {
+                console.log(`${args[0]} is a shell builtin`)
+            } else {
+                console.log(`${args[0]} not found`)
+            }
         } else {
             console.log(`${command}: command not found`)
         }
