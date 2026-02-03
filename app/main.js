@@ -7,6 +7,6 @@ const rl = readline.createInterface({
 
 // TODO: Uncomment the code below to pass the first stage
 rl.question("$ ", (command) => {
-    console.log(`${command} not found`)
+    console.log(`${command}: command not found`)
     rl.close();
 });
