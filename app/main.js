@@ -7,11 +7,11 @@ const rl = readline.createInterface({
 
 // TODO: Uncomment the code below to pass the first stage
 
-
-console.log("debug");
-
-while (true) {
+function repl() {
     rl.question("$ ", (command) => {
         console.log(`${command}: command not found`)
+        repl();
     });
 }
+
+repl();
