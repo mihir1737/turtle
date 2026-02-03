@@ -9,8 +9,13 @@ const rl = readline.createInterface({
 
 function repl() {
     rl.question("$ ", (command) => {
-        console.log(`${command}: command not found`)
-        repl();
+        if (command === "exit") {
+            rl.close();
+            return;
+        } else {
+            console.log(`${command}: command not found`)
+            repl();
+        }
     });
 }
 
