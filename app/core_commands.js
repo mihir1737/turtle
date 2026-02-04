@@ -1,10 +1,6 @@
-import { lstatSync, readdirSync } from 'node:fs';
+import { lstatSync, accessSync, constants } from 'node:fs';
 import { builtInCommands } from "./type.js"
 import { join } from 'node:path';
-
-const isFile = fileName => {
-    return lstatSync(fileName).isFile();
-};
 
 const exitFunction = (ctx, args) => {
     ctx.rl.close();
@@ -29,16 +25,15 @@ const typeFunction = (ctx, args) => {
 
     for (const dir of dirs) {
         try {
-            const files = readdirSync(dir);
-            if (files.includes(args[0])) {
-                const filePath = join(dir, args[0]);
-                if (isFile(filePath)) {
-                    console.log(`${args[0]} is ${filePath}`);
-                    return;
-                }
-            }
+            const filePath = join(dir, args[0]);
+            // Check if file exists and has execute permissions           
+            accessSync(filePath, constants.X_OK);
+            console.log(`${args[0]} is ${filePath}`);
+            return;
         } catch (error) {
             // console.error("Error while searching in the directory: ", dir);
+            // File doesn't exist, isn't accessible, or lacks execute     
+            // permissions, continue to next dir    
         }
     }
     console.log(`${args[0]}: not found`)
