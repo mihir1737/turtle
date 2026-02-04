@@ -37,7 +37,7 @@ function repl() {
                     accessSync(commandPath, constants.X_OK);
                     commandFound = true;
                     const stdout = execFileSync(command, args);
-                    console.log(stdout.toString());
+                    process.stdout.write(stdout);
                 } catch (error) {
                     // console.error(`Command failed: ${error.message}`);
                 }
