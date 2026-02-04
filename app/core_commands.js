@@ -1,5 +1,6 @@
 import { builtInCommands } from "./type.js"
 import { getCommandPath } from "./utils.js"
+import os from "node:os";
 
 const exitFunction = (ctx, args) => {
     ctx.rl.close();
@@ -26,6 +27,19 @@ const typeFunction = (ctx, args) => {
     }
 }
 
+const cdFunction = (ctx, args) => {
+    let changeTo = args[0];
+
+    if (args[0] === '~') {
+        changeTo = os.homedir();
+    }
+    try {
+        process.chdir(changeTo);
+    } catch (err) {
+        console.log("invalid argument", args[0]);
+    }
+}
+
 const pwdFunction = (ctx, args) => {
     console.log(process.cwd());
 }
@@ -34,5 +48,6 @@ export {
     exitFunction,
     echoFunction,
     typeFunction,
-    pwdFunction
+    pwdFunction,
+    cdFunction
 }
