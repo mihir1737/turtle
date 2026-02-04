@@ -38,7 +38,7 @@ const typeFunction = (ctx, args) => {
                 }
             }
         } catch (error) {
-            console.error("Error while searching in the directory: ", dir);
+            // console.error("Error while searching in the directory: ", dir);
         }
     }
     console.log(`${args[0]} not found`)
