@@ -33,7 +33,7 @@ const typeFunction = (ctx, args) => {
             if (files.includes(args[0])) {
                 const filePath = join(dir, args[0]);
                 if (isFile(filePath)) {
-                    console.log(filePath);
+                    console.log(`${args[0]} is ${filePath}`);
                     return;
                 }
             }
@@ -41,7 +41,7 @@ const typeFunction = (ctx, args) => {
             // console.error("Error while searching in the directory: ", dir);
         }
     }
-    console.log(`${args[0]} not found`)
+    console.log(`${args[0]}: not found`)
 }
 
 export {
