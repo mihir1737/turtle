@@ -36,7 +36,7 @@ const cdFunction = (ctx, args) => {
     try {
         process.chdir(changeTo);
     } catch (err) {
-        console.log("invalid argument", args[0]);
+        console.log(`cd: ${changeTo}: No such file or directory`);
     }
 }
 
