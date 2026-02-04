@@ -1,7 +1,8 @@
 const builtInCommands = {
     "EXIT": "exit",
     "ECHO": "echo",
-    "TYPE": "type"
+    "TYPE": "type",
+    "PWD": "pwd"
 }
 
 export {

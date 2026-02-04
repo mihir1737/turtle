@@ -26,8 +26,13 @@ const typeFunction = (ctx, args) => {
     }
 }
 
+const pwdFunction = (ctx, args) => {
+    console.log(process.cwd());
+}
+
 export {
     exitFunction,
     echoFunction,
-    typeFunction
+    typeFunction,
+    pwdFunction
 }
